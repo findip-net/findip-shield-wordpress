@@ -14,8 +14,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class FindIP_Shield {
 	const OPTION_NAME = 'findip_shield_settings';
-	const SDK_VERSION = '1.13.1';
-	const SDK_SRI     = 'sha384-F3g4x6L0gyiQCpKgy9k1pEa/ZZnG/44Xx9EslnQ5KESwVdI5KSEgRMXmWyY10wvu';
+	const SDK_VERSION = '1.14.0';
+	const SDK_SRI     = 'sha384-8GV/URv47lzOPcFEksCGIFk4dQDYCkRCKL21Cfz/SJYw7OrHEakgKmjv/UCHSyqC';
 
 	/**
 	 * Singleton instance.

@@ -4,7 +4,7 @@ Tags: block vpn, vpn detection, proxy detection, fake registration, woocommerce 
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -131,6 +131,11 @@ Email info@findip.net. Report security issues privately to security@findip.net.
 5. Visits grouped by network type: VPN, proxy, Tor, hosting and malicious IP.
 
 == Changelog ==
+
+= 0.4.1 =
+
+* Pin FindIP Shield SDK 1.14.0. A protected form now acts on the verdict for the submit itself: a visitor on a VPN who looks fine while browsing but is flagged when they sign up or log in now gets the check or message you chose, instead of going straight through. The form waits at most 2 seconds for that answer and is sent as normal if none comes. Unprotected forms and forms set to Monitor never wait.
+* After a slow-down or a passed check, the form is sent with the button the visitor clicked, so WooCommerce registration and login forms keep working.
 
 = 0.4.0 =
 
