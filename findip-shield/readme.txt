@@ -12,7 +12,7 @@ Stop fake signups, logins and orders from VPNs, proxies, Tor and bots, and see e
 
 == Description ==
 
-FindIP Shield shows you who is really visiting your WordPress site. Every visit, signup, login and WooCommerce checkout gets a risk score and the reasons behind it: VPN, proxy, Tor, relay, hosting or datacenter network, or a known malicious IP.
+FindIP Shield shows you who is really visiting your WordPress site. Every visit, signup, login and WooCommerce checkout gets a risk score and the reasons behind it: VPN, proxy, Tor, relay, or a known malicious IP.
 
 https://www.youtube.com/watch?v=na0S0UjKIiY
 
@@ -27,9 +27,9 @@ https://www.youtube.com/watch?v=na0S0UjKIiY
 
 = Common uses =
 
-* Find out how many signups and orders come from VPNs, proxies and hosting networks.
+* Find out how many signups and orders come through VPNs, proxies and Tor.
 * Spot fake account registrations and review them before they cost you.
-* See how much of your traffic comes from datacenters, not people.
+* See how much of your traffic comes through anonymizing networks.
 * Give your support or fraud review the network context behind an order.
 
 = Built to be trusted on your site =
@@ -92,7 +92,7 @@ Yes. FindIP Shield is free, with up to 10,000 recorded events per site per day. 
 
 = Does it detect VPNs and proxies? =
 
-Yes. Each visit is checked for VPN, proxy, Tor, relay, hosting and datacenter networks and known malicious IPs, and the dashboard shows which ones applied.
+Yes. Each visit is checked for VPN, proxy, Tor, relay and known malicious IPs, and the dashboard shows which ones applied.
 
 = Does it work with WooCommerce? =
 
@@ -128,7 +128,7 @@ Email info@findip.net. Report security issues privately to security@findip.net.
 2. One risky signup explained: the signals and reasons behind the score, and what the page did.
 3. WooCommerce checkout and order events with network context.
 4. Settings: site key, privacy mode, consent behavior and WooCommerce events on one screen.
-5. Visits grouped by network type: VPN, proxy, Tor, hosting and malicious IP.
+5. Visits grouped by network type: VPN, proxy, Tor and malicious IP.
 
 == Changelog ==
 
