@@ -60,6 +60,14 @@
     }
   });
 
+  function hasCheckoutErrors() {
+    try {
+      return window.wp.data.select('wc/store/validation').hasValidationErrors() === true;
+    } catch (error) {
+      return false;
+    }
+  }
+
   if (!woocommerceEnabled) {
     return;
   }
@@ -89,10 +97,31 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    var checkoutEvents = window.wc && window.wc.blocksCheckoutEvents;
+    // WooCommerce's docs show the hooks directly on wc.blocksCheckoutEvents;
+    // its releases (9.9 and later) keep them in .checkoutEvents.
+    var blocksEvents = (window.wc && window.wc.blocksCheckoutEvents) || {};
+    var checkoutEvents = blocksEvents.checkoutEvents || blocksEvents;
 
-    if (!checkoutEvents) {
+    if (!checkoutEvents.onCheckoutSuccess) {
       return;
+    }
+
+    // The Checkout block sends its order from a button click, never as a form
+    // submit, so Shield's form protection has to be asked before the order goes.
+    if (checkoutEvents.onCheckoutValidation && shield.checkSubmit) {
+      checkoutEvents.onCheckoutValidation(function () {
+        var form = document.querySelector('form.wc-block-checkout__form');
+
+        // WooCommerce is about to refuse an incomplete form itself.
+        if (!form || hasCheckoutErrors()) {
+          return true;
+        }
+
+        return shield.checkSubmit(form, 'checkout').then(function (allowed) {
+          // No message here: Shield's own notice already tells the visitor.
+          return allowed ? true : { type: 'error' };
+        });
+      });
     }
 
     checkoutEvents.onCheckoutSuccess(function () {
