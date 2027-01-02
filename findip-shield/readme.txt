@@ -12,14 +12,14 @@ Stop fake signups, logins and orders from VPNs, proxies, Tor and bots, and see e
 
 == Description ==
 
-FindIP Shield shows you who is really visiting your WordPress site. Every visit, signup, login and WooCommerce checkout gets a risk score and the reasons behind it: VPN, proxy, Tor, relay, or a known malicious IP.
+FindIP Shield can stop risky signups, logins and orders on the forms you choose, and shows you who is really visiting your WordPress site. Every visit, signup, login and WooCommerce checkout gets a risk score and the reasons behind it: VPN, proxy, Tor, relay, or a known malicious IP.
 
 https://www.youtube.com/watch?v=hRLSUzYUlC0
 
 = What you get =
 
 * **A free dashboard at findip.net.** Every visit and form submit with its risk score, country, network and reasons. Filter to the risky ones in a click.
-* **Form protection you switch on from the dashboard.** Choose what happens when a risky visitor submits a signup, login or checkout form: a message, a short wait, or a Cloudflare Turnstile check. Off until you turn it on.
+* **Form protection that can block.** Choose what happens when a risky visitor submits a signup, login or checkout form: stop the submit and show your message, send them to another page, make them wait, or ask for a Cloudflare Turnstile check. You switch it on for each form in the dashboard. Off until you turn it on.
 * **WooCommerce context.** Cart, checkout, payment-failure and order-completion events, so you can see which orders came through anonymizing networks.
 * **Two-minute setup.** Install, click Connect, pick your site. No code, no key to copy, no theme edits.
 * **Privacy by design.** The plugin never reads form values, passwords, emails or payment details. Choose strict, balanced or advanced privacy mode, with consent-aware loading.
@@ -27,6 +27,7 @@ https://www.youtube.com/watch?v=hRLSUzYUlC0
 
 = Common uses =
 
+* Stop risky signups and logins that come through VPNs, proxies or Tor, or ask those visitors to pass a check first.
 * Find out how many signups and orders come through VPNs, proxies and Tor.
 * Spot fake account registrations and review them before they cost you.
 * See how much of your traffic comes through anonymizing networks.
@@ -112,7 +113,9 @@ Yes. Enable "Require an explicit consent signal" and the plugin stays in strict 
 
 = Does it block visitors? =
 
-Not by default. The plugin reports signals and recommendations so you can decide. You can switch on form protection for signup, login and checkout forms in the Shield dashboard and choose what a risky visitor sees. A VPN or proxy alone is not proof of abuse.
+Yes, on the forms you choose. Switch on form protection in the Shield dashboard, and a risky signup, login or checkout can be stopped with your message, sent to another page, slowed down, or asked to pass a Cloudflare Turnstile check. Until you switch it on, the plugin only records visits.
+
+It protects forms; it does not stop anyone from viewing your pages. It runs in the visitor's browser, so it cannot stop a script that posts straight to your server. In WooCommerce it protects the classic checkout; orders placed through the newer Checkout block are recorded, not stopped. A VPN or proxy alone is not proof of abuse.
 
 = Where do I see the results? =
 
