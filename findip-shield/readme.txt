@@ -4,7 +4,7 @@ Tags: block vpn, vpn detection, proxy detection, fake registration, woocommerce 
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.1
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,7 +115,7 @@ Yes. Enable "Require an explicit consent signal" and the plugin stays in strict 
 
 Yes, on the forms you choose. Switch on form protection in the Shield dashboard, and a risky signup, login or checkout can be stopped with your message, sent to another page, slowed down, or asked to pass a Cloudflare Turnstile check. Until you switch it on, the plugin only records visits.
 
-It protects forms; it does not stop anyone from viewing your pages. It runs in the visitor's browser, so it cannot stop a script that posts straight to your server. In WooCommerce it protects the classic checkout; orders placed through the newer Checkout block are recorded, not stopped. A VPN or proxy alone is not proof of abuse.
+It protects forms; it does not stop anyone from viewing your pages. It runs in the visitor's browser, so it cannot stop a script that posts straight to your server. In WooCommerce it protects the classic checkout and, on WooCommerce 9.9 or later, the Checkout block. The Apple Pay and Google Pay buttons of some payment plugins, including Stripe and WooPayments, send the order straight to your server, so Shield cannot stop those orders. A VPN or proxy alone is not proof of abuse.
 
 = Where do I see the results? =
 
@@ -134,6 +134,13 @@ Email info@findip.net. Report security issues privately to security@findip.net.
 5. Visits grouped by network type: VPN, proxy, Tor and malicious IP.
 
 == Changelog ==
+
+= 0.5.0 =
+
+* Form protection now works on WooCommerce's Checkout block (WooCommerce 9.9 or later). A risky order is stopped, slowed down, checked or redirected as you chose, before it is sent. It acts only when checkout protection is switched on in your Shield dashboard.
+* Fixed: successful and failed orders on the Checkout block are now recorded. Earlier versions looked for WooCommerce's checkout events in the wrong place and logged a script error.
+* Pin FindIP Shield SDK 1.15.0. A chat box Shield recognises is now reported once per page instead of once per message, so it uses fewer of your daily events.
+* Known limit: the Apple Pay and Google Pay buttons of some payment plugins, including Stripe and WooPayments, send the order straight to your server, so Shield cannot stop those orders.
 
 = 0.4.1 =
 
